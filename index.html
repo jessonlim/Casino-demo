@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>👑 KingSpin Casino - Premium Gaming Experience</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👑</text></svg>">
+    <style>
+        body {
+            background: linear-gradient(135deg, #0A1A3A 0%, #1a2f5a 100%);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        .gold-gradient {
+            background: linear-gradient(135deg, #C5A44E 0%, #d4b76a 100%);
+        }
+        .game-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .game-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(197, 164, 78, 0.3);
+        }
+        .spinner {
+            border: 3px solid rgba(197, 164, 78, 0.2);
+            border-top: 3px solid #C5A44E;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: .5; }
+        }
+        .slide-in {
+            animation: slideIn 0.3s ease-out;
+        }
+        @keyframes slideIn {
+            from { transform: translateY(-20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .badge-pending { background: #F59E0B; color: #78350F; }
+        .badge-confirmed { background: #10B981; color: #064E3B; }
+        .badge-expired { background: #EF4444; color: #7F1D1D; }
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #C5A44E;
+        }
+        .section {
+            display: none;
+        }
+        .section.active {
+            display: block;
+        }
+    </style>
+</head>
+<body class="min-h-screen text-white">
+    <!-- Header -->
+    <header class="bg-[#0A1A3A] border-b border-[#C5A44E]/20 sticky top-0 z-50 backdrop-blur-sm">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                    <span class="text-3xl">👑</span>
+                    <h1 class="text-2xl md:text-3xl font-bold text-[#C5A44E]">KingSpin Casino</h1>
+                </div>
+                <div class="flex items-center space-x-4 md:space-x-6">
+                    <nav class="flex space-x-4 md:space-x-6">
+                        <button onclick="showSection('home')" class="nav-link active text-sm md:text-base font-medium hover:text-[#C5A44E] transition pb-2" id="nav-home">Home</button>
+                        <button onclick="showSection('wallet')" class="nav-link text-sm md:text-base font-medium hover:text-[#C5A44E] transition pb-2" id="nav-wallet">Wallet</button>
+                        <button onclick="showSection('profile')" class="nav-link text-sm md:text-base font-medium hover:text-[#C5A44E] transition pb-2" id="nav-profile">Profile</button>
+                    </nav>
+                    <div class="gold-gradient text-[#0A1A3A] px-3 md:px-4 py-2 rounded-lg font-bold text-sm md:text-base whitespace-nowrap">
+                        RM <span id="header-balance">0.00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="container mx-auto px-4 py-8 max-w-6xl">
+        
+        <!-- Home Section -->
+        <section id="section-home" class="section active slide-in">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Welcome to <span class="text-[#C5A44E]">KingSpin Casino</span></h2>
+                <p class="text-gray-300 text-lg mb-8">Experience the thrill of premium gaming with instant deposits</p>
+                <button onclick="showSection('wallet')" class="gold-gradient text-[#0A1A3A] px-8 py-4 rounded-lg font-bold text-lg hover:opacity-90 transition shadow-lg">
+                    💰 Deposit to Play
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
+                <div class="game-card bg-gradient-to-br from-[#1a2f5a] to-[#0A1A3A] rounded-xl p-6 border border-[#C5A44E]/20 cursor-pointer">
+                    <div class="text-6xl mb-4 text-center">🎰</div>
+                    <h3 class="text-xl font-bold text-center text-[#C5A44E] mb-2">Mega Slots</h3>
+                    <p class="text-gray-400 text-center text-sm">Spin to win big jackpots</p>
+                </div>
+                <div class="game-card bg-gradient-to-br from-[#1a2f5a] to-[#0A1A3A] rounded-xl p-6 border border-[#C5A44E]/20 cursor-pointer">
+                    <div class="text-6xl mb-4 text-center">🃏</div>
+                    <h3 class="text-xl font-bold text-center text-[#C5A44E] mb-2">Blackjack Royale</h3>
+                    <p class="text-gray-400 text-center text-sm">Beat the dealer</p>
+                </div>
+                <div class="game-card bg-gradient-to-br from-[#1a2f5a] to-[#0A1A3A] rounded-xl p-6 border border-[#C5A44E]/20 cursor-pointer">
+                    <div class="text-6xl mb-4 text-center">🎲</div>
+                    <h3 class="text-xl font-bold text-center text-[#C5A44E] mb-2">Lucky Roulette</h3>
+                    <p class="text-gray-400 text-center text-sm">Place your bets</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Wallet Section -->
+        <section id="section-wallet" class="section">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-3xl font-bold mb-8 text-[#C5A44E]">💼 Wallet & Deposits</h2>
+                
+                <!-- Balance Card -->
+                <div class="bg-gradient-to-br from-[#C5A44E] to-[#d4b76a] rounded-xl p-8 mb-8 text-[#0A1A3A]">
+                    <p class="text-sm font-medium mb-2">Current Balance</p>
+                    <p class="text-4xl font-bold">RM <span id="wallet-balance">0.00</span></p>
+                </div>
+
+                <!-- Deposit Form -->
+                <div class="bg-[#1a2f5a] rounded-xl p-6 md:p-8 border border-[#C5A44E]/20 mb-8">
+                    <h3 class="text-xl font-bold mb-6 text-[#C5A44E]">Make a Deposit</h3>
+                    
+                    <div id="deposit-form">
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium mb-2">Amount (RM)</label>
+                            <input type="number" id="deposit-amount" min="10" step="0.01" placeholder="50.00" 
+                                class="w-full bg-[#0A1A3A] border border-[#C5A44E]/30 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-[#C5A44E] transition">
+                        </div>
+                        <div class="mb-6">
+                            <label class="block text-sm font-medium mb-2">Player Reference</label>
+                            <input type="text" id="player-ref" readonly 
+                                class="w-full bg-[#0A1A3A] border border-[#C5A44E]/30 rounded-lg px-4 py-3 text-gray-400 cursor-not-allowed">
+                        </div>
+                        <button onclick="initiateDeposit()" class="w-full gold-gradient text-[#0A1A3A] py-4 rounded-lg font-bold text-lg hover:opacity-90 transition shadow-lg">
+                            💳 Deposit Now
+                        </button>
+                    </div>
+
+                    <!-- Payment Instructions (Hidden initially) -->
+                    <div id="payment-instructions" class="hidden">
+                        <div class="bg-[#0A1A3A] rounded-lg p-6 mb-4">
+                            <h4 class="font-bold text-lg mb-4 text-[#C5A44E]">📋 Payment Instructions</h4>
+                            <div id="payment-details" class="space-y-3 text-sm"></div>
+                        </div>
+                        <div class="flex items-center justify-center space-x-3 mb-4">
+                            <div class="spinner"></div>
+                            <p class="text-gray-300 pulse">Waiting for payment confirmation...</p>
+                        </div>
+                        <button onclick="cancelDeposit()" class="w-full bg-red-600 hover:bg-red-700 text-white py-3 rounded-lg font-medium transition">
+                            Cancel
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Recent Deposits -->
+                <div class="bg-[#1a2f5a] rounded-xl p-6 md:p-8 border border-[#C5A44E]/20">
+                    <h3 class="text-xl font-bold mb-6 text-[#C5A44E]">Recent Deposits</h3>
+                    <div id="recent-deposits" class="space-y-3">
+                        <p class="text-gray-400 text-center py-8">No deposits yet</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile Section -->
+        <section id="section-profile" class="section">
+            <div class="max-w-2xl mx-auto">
+                <h2 class="text-3xl font-bold mb-8 text-[#C5A44E]">👤 Player Profile</h2>
+                
+                <div class="bg-[#1a2f5a] rounded-xl p-6 md:p-8 border border-[#C5A44E]/20 mb-8">
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium mb-2 text-gray-300">Player ID</label>
+                        <div class="bg-[#0A1A3A] rounded-lg px-4 py-3 font-mono text-[#C5A44E]" id="profile-player-id"></div>
+                    </div>
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium mb-2 text-gray-300">Balance</label>
+                        <div class="bg-[#0A1A3A] rounded-lg px-4 py-3 text-2xl font-bold text-white">RM <span id="profile-balance">0.00</span></div>
+                    </div>
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium mb-2 text-gray-300">Total Deposits</label>
+                        <div class="bg-[#0A1A3A] rounded-lg px-4 py-3 text-white" id="total-deposits">0</div>
+                    </div>
+                </div>
+
+                <!-- Transaction History -->
+                <div class="bg-[#1a2f5a] rounded-xl p-6 md:p-8 border border-[#C5A44E]/20">
+                    <h3 class="text-xl font-bold mb-6 text-[#C5A44E]">📊 Transaction History</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead>
+                                <tr class="border-b border-[#C5A44E]/20">
+                                    <th class="text-left py-3 text-gray-300">Date</th>
+                                    <th class="text-right py-3 text-gray-300">Amount</th>
+                                    <th class="text-right py-3 text-gray-300">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="transaction-history">
+                                <tr>
+                                    <td colspan="3" class="text-center py-8 text-gray-400">No transactions yet</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center py-8 text-gray-400 text-sm">
+        <p>👑 KingSpin Casino &copy; 2026 | Demo Version | Gamble Responsibly</p>
+    </footer>
+
+    <script>
+        // Configuration
+        const GATEWAY_URL = 'https://web-production-4d5607.up.railway.app';
+        const POLL_INTERVAL = 5000; // 5 seconds
+        
+        // State
+        let currentDepositId = null;
+        let pollInterval = null;
+        let playerId = null;
+
+        // Initialize
+        function init() {
+            // Get or create player ID
+            playerId = localStorage.getItem('playerId');
+            if (!playerId) {
+                playerId = 'PLAYER_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9).toUpperCase();
+                localStorage.setItem('playerId', playerId);
+            }
+            document.getElementById('player-ref').value = playerId;
+            document.getElementById('profile-player-id').textContent = playerId;
+
+            // Load balance
+            updateBalance();
+            
+            // Load deposits
+            loadRecentDeposits();
+            updateTransactionHistory();
+            updateTotalDeposits();
+        }
+
+        // Navigation
+        function showSection(section) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-link').forEach(n => n.classList.remove('active'));
+            
+            // Show selected section
+            document.getElementById('section-' + section).classList.add('active');
+            document.getElementById('nav-' + section).classList.add('active');
+            
+            // Add slide-in animation
+            document.getElementById('section-' + section).classList.add('slide-in');
+            setTimeout(() => {
+                document.getElementById('section-' + section).classList.remove('slide-in');
+            }, 300);
+        }
+
+        // Balance Management
+        function getBalance() {
+            return parseFloat(localStorage.getItem('balance') || '0');
+        }
+
+        function setBalance(amount) {
+            localStorage.setItem('balance', amount.toFixed(2));
+            updateBalance();
+        }
+
+        function updateBalance() {
+            const balance = getBalance().toFixed(2);
+            document.getElementById('header-balance').textContent = balance;
+            document.getElementById('wallet-balance').textContent = balance;
+            document.getElementById('profile-balance').textContent = balance;
+        }
+
+        // Deposit Management
+        function getDeposits() {
+            return JSON.parse(localStorage.getItem('deposits') || '[]');
+        }
+
+        function saveDeposit(deposit) {
+            const deposits = getDeposits();
+            deposits.unshift(deposit);
+            localStorage.setItem('deposits', JSON.stringify(deposits));
+        }
+
+        function updateDeposit(id, updates) {
+            const deposits = getDeposits();
+            const index = deposits.findIndex(d => d.id === id);
+            if (index !== -1) {
+                deposits[index] = { ...deposits[index], ...updates };
+                localStorage.setItem('deposits', JSON.stringify(deposits));
+                loadRecentDeposits();
+                updateTransactionHistory();
+            }
+        }
+
+        // Initiate Deposit
+        async function initiateDeposit() {
+            const amount = parseFloat(document.getElementById('deposit-amount').value);
+            
+            if (!amount || amount < 10) {
+                alert('Please enter a valid amount (minimum RM 10)');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${GATEWAY_URL}/api/v1/deposit`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        amount: amount,
+                        playerRef: playerId
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error('Deposit request failed');
+                }
+
+                const data = await response.json();
+                currentDepositId = data.id;
+
+                // Save deposit locally
+                saveDeposit({
+                    id: data.id,
+                    amount: amount,
+                    status: 'pending',
+                    timestamp: new Date().toISOString(),
+                    bankDetails: data.bankDetails
+                });
+
+                // Show payment instructions
+                displayPaymentInstructions(data);
+                
+                // Start polling
+                startPolling(data.id);
+                
+                // Update UI
+                loadRecentDeposits();
+                updateTransactionHistory();
+
+            } catch (error) {
+                console.error('Deposit error:', error);
+                alert('Failed to initiate deposit. Please try again.');
+            }
+        }
+
+        // Display Payment Instructions
+        function displayPaymentInstructions(data) {
+            document.getElementById('deposit-form').classList.add('hidden');
+            document.getElementById('payment-instructions').classList.remove('hidden');
+
+            const detailsDiv = document.getElementById('payment-details');
+            detailsDiv.innerHTML = `
+                <div class="flex justify-between py-2 border-b border-[#C5A44E]/20">
+                    <span class="text-gray-400">Bank:</span>
+                    <span class="font-medium">${data.bankDetails?.bankName || 'N/A'}</span>
+                </div>
+                <div class="flex justify-between py-2 border-b border-[#C5A44E]/20">
+                    <span class="text-gray-400">Account Number:</span>
+                    <span class="font-medium font-mono">${data.bankDetails?.accountNumber || 'N/A'}</span>
+                </div>
+                <div class="flex justify-between py-2 border-b border-[#C5A44E]/20">
+                    <span class="text-gray-400">Account Name:</span>
+                    <span class="font-medium">${data.bankDetails?.accountName || 'N/A'}</span>
+                </div>
+                <div class="flex justify-between py-2">
+                    <span class="text-gray-400">Amount:</span>
+                    <span class="font-bold text-[#C5A44E] text-lg">RM ${data.amount}</span>
+                </div>
+                ${data.qrCode ? `
+                <div class="mt-4 text-center">
+                    <p class="text-gray-400 mb-2">Scan to Pay:</p>
+                    <img src="${data.qrCode}" alt="QR Code" class="mx-auto bg-white p-2 rounded-lg max-w-[200px]">
+                </div>
+                ` : ''}
+            `;
+        }
+
+        // Start Polling
+        function startPolling(depositId) {
+            if (pollInterval) clearInterval(pollInterval);
+            
+            pollInterval = setInterval(async () => {
+                try {
+                    const response = await fetch(`${GATEWAY_URL}/api/v1/deposit/${depositId}`);
+                    if (!response.ok) throw new Error('Status check failed');
+                    
+                    const data = await response.json();
+                    
+                    if (data.status === 'confirmed') {
+                        stopPolling();
+                        handleConfirmedDeposit(depositId, data.amount);
+                    } else if (data.status === 'expired') {
+                        stopPolling();
+                        handleExpiredDeposit(depositId);
+                    }
+                } catch (error) {
+                    console.error('Polling error:', error);
+                }
+            }, POLL_INTERVAL);
+        }
+
+        // Stop Polling
+        function stopPolling() {
+            if (pollInterval) {
+                clearInterval(pollInterval);
+                pollInterval = null;
+            }
+        }
+
+        // Handle Confirmed Deposit
+        function handleConfirmedDeposit(depositId, amount) {
+            updateDeposit(depositId, { status: 'confirmed' });
+            
+            // Update balance
+            const newBalance = getBalance() + amount;
+            setBalance(newBalance);
+            
+            // Reset form
+            cancelDeposit();
+            
+            // Show success message
+            alert(`✅ Deposit confirmed! RM ${amount.toFixed(2)} has been added to your balance.`);
+            
+            updateTotalDeposits();
+        }
+
+        // Handle Expired Deposit
+        function handleExpiredDeposit(depositId) {
+            updateDeposit(depositId, { status: 'expired' });
+            cancelDeposit();
+            alert('⏱️ Payment expired. Please try again.');
+        }
+
+        // Cancel Deposit
+        function cancelDeposit() {
+            stopPolling();
+            currentDepositId = null;
+            document.getElementById('deposit-form').classList.remove('hidden');
+            document.getElementById('payment-instructions').classList.add('hidden');
+            document.getElementById('deposit-amount').value = '';
+        }
+
+        // Load Recent Deposits
+        function loadRecentDeposits() {
+            const deposits = getDeposits().slice(0, 5);
+            const container = document.getElementById('recent-deposits');
+            
+            if (deposits.length === 0) {
+                container.innerHTML = '<p class="text-gray-400 text-center py-8">No deposits yet</p>';
+                return;
+            }
+
+            container.innerHTML = deposits.map(d => {
+                const date = new Date(d.timestamp).toLocaleString('en-MY', {
+                    day: '2-digit',
+                    month: 'short',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+                
+                let badgeClass = 'badge-pending';
+                if (d.status === 'confirmed') badgeClass = 'badge-confirmed';
+                if (d.status === 'expired') badgeClass = 'badge-expired';
+                
+                return `
+                    <div class="flex items-center justify-between bg-[#0A1A3A] rounded-lg p-4">
+                        <div>
+                            <p class="font-medium">RM ${d.amount.toFixed(2)}</p>
+                            <p class="text-xs text-gray-400">${date}</p>
+                        </div>
+                        <span class="${badgeClass} px-3 py-1 rounded-full text-xs font-bold uppercase">
+                            ${d.status}
+                        </span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Update Transaction History
+        function updateTransactionHistory() {
+            const deposits = getDeposits();
+            const tbody = document.getElementById('transaction-history');
+            
+            if (deposits.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="3" class="text-center py-8 text-gray-400">No transactions yet</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = deposits.map(d => {
+                const date = new Date(d.timestamp).toLocaleDateString('en-MY', {
+                    day: '2-digit',
+                    month: 'short',
+                    year: 'numeric'
+                });
+                
+                let badgeClass = 'badge-pending';
+                if (d.status === 'confirmed') badgeClass = 'badge-confirmed';
+                if (d.status === 'expired') badgeClass = 'badge-expired';
+                
+                return `
+                    <tr class="border-b border-[#C5A44E]/10">
+                        <td class="py-3">${date}</td>
+                        <td class="text-right py-3 font-medium">RM ${d.amount.toFixed(2)}</td>
+                        <td class="text-right py-3">
+                            <span class="${badgeClass} px-2 py-1 rounded text-xs font-bold uppercase">
+                                ${d.status}
+                            </span>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // Update Total Deposits
+        function updateTotalDeposits() {
+            const deposits = getDeposits();
+            const confirmed = deposits.filter(d => d.status === 'confirmed');
+            document.getElementById('total-deposits').textContent = `${confirmed.length} confirmed deposit${confirmed.length !== 1 ? 's' : ''}`;
+        }
+
+        // Initialize on load
+        init();
+
+        // Cleanup on unload
+        window.addEventListener('beforeunload', () => {
+            stopPolling();
+        });
+    </script>
+</body>
+</html>
